@@ -1,0 +1,70 @@
+# Configuration for conversion from fluxie to zarr.
+
+# Information on species.
+# Currently, only the name and units attributes are used.
+species_info:
+  ch4:
+    gwp100: 28
+    molar_mass: 16.043
+    name: CH₄
+    country_flux_unit: "Tg yr-1"
+    flux_unit: "μg m-2 yr-1"
+  # co2:
+  #   gwp100: 1
+  #   molar_mass: 44.009
+  #   name: CO₂
+  #   country_flux_unit: "Tg yr-1"
+  #   flux_unit: "μg m-2 yr-1"
+  # n2o:
+  #   name: N₂O
+  #   country_flux_unit: "Tg yr-1"
+  #   flux_unit: "μg m-2 yr-1"
+
+
+# Model information.
+# Define the color and citation for each model.
+# netCDF attributes in the data may overwrite this.
+model_info:
+  ITMS-D_v2026r2:
+    color: "#6000f0"
+    citation: "Bruch, V., Rösch, T., Steil, M. J., Jiménez de la Cuesta Otero, D., Ellerhoff, B., Becker, N., Böttcher, J., Mamtimin, B., Blechschmidt, A.-M., Harms, M., and Kaiser-Weiss, A. K. (2026). European methane emissions estimated top-down with the ITMS demonstrator 2026 [Dataset]. doi:10.5281/zenodo.23953475"
+  ITMS-D_v2025:
+    color: "#a000a0"
+    citation: "Bruch, V., Rösch, T., Steil, M. J., Jiménez de la Cuesta Otero, D., Ellerhoff, B., Becker, N., Böttcher, J., Blechschmidt, A.-M., Mamtimin, B., & Kaiser-Weiss, A. K. (2026). European methane emissions estimated top-down with the ITMS demonstrator v2025 [Dataset]. doi:10.5281/zenodo.20429765"
+  InTEM_NAME_PARIS_NID2027:
+    color: "#d06000"
+    citation: "Redington, A., Ramsden, A., Andrews, P., Manning, A. (2026). InTEM-NAME ch4 inverse modelling results for Europe: fluxes and concentrations, 2012-01-16–2025-12-16, https://hdl.handle.net/11676/u_xhecjOqcaW6YYczMHDdexZ"
+  InTEM_FLEXPART_PARIS_NID2027:
+    color: "#a09000"
+    citation: "Redington, A., Ramsden, A., Andrews, P., Manning, A. (2026). InTEM-FLEXPART ch4 inverse modelling results for Europe: fluxes and concentrations, 2016-01-16–2025-12-16, https://hdl.handle.net/11676/h-cD8Woebf2q5xQfZH8KJd7a"
+  ELRIS_NAME_PARIS_NID2027:
+    color: "#60bc00"
+    citation: "Brito Melo, D., Henne, S. (2026). ELRIS-NAME ch4 inverse modelling results for Europe: fluxes and concentrations, 2012-01-15–2025-12-14, https://hdl.handle.net/11676/toEfXSovypv8OK31kT4nJiyF"
+  ELRIS_FLEXPART_PARIS_NID2027:
+    color: "#00a060"
+    citation: "Brito Melo, D., Henne, S. (2026). ELRIS-FLEXPART ch4 inverse modelling results for Europe: fluxes and concentrations, 2016-01-15–2025-12-14, https://hdl.handle.net/11676/Khlf0lQJE9LGTE1cdoE2QGhw"
+  RHIME_NAME_PARIS_NID2027:
+    color: "#00bce0"
+    citation: "Mantri, S., Sutar, P., Murphy, B., Pitt, J., Ganesan, A. (2026). RHIME-NAME ch4 inverse modelling results for Europe: fluxes and concentrations, 2012-01-16–2025-12-16, https://hdl.handle.net/11676/c0HWC3juEjezG0sqnj6Zb8fI"
+  RHIME_FLEXPART_PARIS_NID2027:
+    color: "#0060ff"
+    citation: "Mantri, S., Sutar, P., Murphy, B., Pitt, J., Ganesan, A. (2026). RHIME-FLEXPART ch4 inverse modelling results for Europe: fluxes and concentrations, 2016-01-16–2025-12-16, https://hdl.handle.net/11676/to0CchW_P3HuYhffnC4aZyUb"
+
+
+# Global configuration.
+# Use this to set unified bounds for colormaps.
+global_attributes:
+  bounds_grid:
+    ch4: 30
+
+
+# Selection applied to input data.
+# Select data by coordinates.
+selection:
+  country: [DEU, FRA, GBR, NLD, EU27]
+  latitude:
+    min: 30.0
+    max: 70.0
+  longitude:
+    min: -20.0
+    max: 50.0

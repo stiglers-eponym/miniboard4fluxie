@@ -1,0 +1,17 @@
+[package]
+name = "miniboard4fluxie"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ndarray = "*"
+ndarray-stats = "*"
+noisy_float = "*"
+serde = "*"
+serde_json = "*"
+regex = "*"
+
+[dependencies.zarrs]
+version = "*"
+default-features = false
+features = ["filesystem", "ndarray", "zstd"]

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Miniboard4fluxie</title>
+  <meta charset="UTF-8">
+  <meta name="author" content="Valentin Bruch">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="simple dashboard showing top-down estimates of European methane emissions from ITMS and PARIS projects">
+  <meta name="keywords" content="CH4, methane, ITMS, PARIS, flux inversion">
+  <link rel="stylesheet" type="text/css" href="style.css" media="screen" async>
+  <script src="js/miniboard4fluxie.js" type="text/javascript" async></script>
+  <script src="js/plotly-4.1.1.min.js" type="text/javascript" async></script>
+  <script src="js/d3.v7.min.js" type="text/javascript" async></script>
+</head>
+<body data-theme="auto">
+<main>
+  <div class="dbdwindow">
+    <div class="dbdcolumn">
+      <aside class="dbdside">
+        <div class="blockdiv">
+          <div class="floatright">
+            <label for="sel_species">Species:</label>
+            <select id="sel_species"></select>
+            <button id="toggle_color_scheme" title="Toggle color scheme">Toggle dark / light / auto color scheme</button>
+          </div>
+          <h1>Flux inversion overview</h1>
+        </div>
+        <p>
+          The following plots show inverse modeling results from multiple models based on data published in the <a href="https://github.com/openghg/fluxie"><abbr title="Flux Intercomparison Environment">fluxie</abbr></a> format.
+          Currently, this comparison includes the <a href="https://www.itms-germany.de/en">ITMS</a> and <a href="https://horizoneurope-paris.eu/">PARIS</a> projects.
+          Only parts of the published datasets are shown and there might be mistakes in this visualization tool which are not due to the input data.
+          The visualization is created using <a href="https://plotly.com">Plotly</a>, <a href="https://d3js.org">D3.js</a> and data from <a href="https://www.naturalearthdata.com/">Natural Earth</a>, supported by <a href="https://zarrs.dev/">zarrs</a> and <a href="https://github.com/openghg/fluxie">fluxie</a>.
+        </p>
+        <button command="show-modal" commandfor="detailbox">Show references</button>
+      </aside>
+      <div id="gridbox" class="plotbox">
+        <div class="plothead">
+          <h2>Gridded data</h2>
+          <span>
+            <label for="sel_grid_variable">Variable:</label>
+            <select id="sel_grid_variable"></select>
+          </span>
+          <span>
+            <label for="sel_grid_freq">Frequency:</label>
+            <select id="sel_grid_freq"></select>
+          </span>
+          <span>
+            <label for="sel_grid_model">Model:</label>
+            <select id="sel_grid_model" title="Choose an inversion system"></select>
+          </span>
+          <span>
+            <label for="sel_time">Time:</label>
+            <input id="sel_time" type="range" step=1 title="Move the slider to select the year or month show on the map.">
+          </span>
+          <span>
+            <label for="sel_zmax">Value range:</label>
+            <input id="sel_zmax" type="number" title="Choose upper limit of the colormap.">
+            <span id="sel_zmax_units"></span>
+          </span>
+        </div>
+        <div id="plotdiv_grid" class="plotdiv"></div>
+      </div>
+    </div>
+    <div class="dbdcolumnr">
+      <div class="plotbox">
+        <div class="blockdiv">
+          <button id="clear_mgrm" class="closebtn floatright" title="clear plot">clear</button>
+          <div class="plothead">
+            <h2>Selected location</h2>
+            <span>
+              <label for="sel_mgrm_freq">Frequency:</label>
+              <select id="sel_mgrm_freq"></select>
+            </span>
+            <span>
+              <label for="sel_mgrm_model">Model:</label>
+              <select id="sel_mgrm_model" title="Choose an inversion system"><option>ALL</option></select>
+            </span>
+          </div>
+        </div>
+        <div id="plotdiv_mgrm" class="plotdiv">
+          <div class="placeholder">Click on the <a href="#gridbox">map</a> to show a time series at the selected location.</div>
+        </div>
+      </div>
+      <div class="plotbox">
+        <div class="plothead">
+          <h2>Country data</h2>
+          <span>
+            <label for="sel_country">Country:</label>
+            <select id="sel_country"></select>
+          </span>
+          <span>
+            <label for="sel_country_freq">Frequency:</label>
+            <select id="sel_country_freq"></select>
+          </span>
+          <span>
+            <label for="sel_country_model">Model:</label>
+            <select id="sel_country_model" title="Choose an inversion system"><option>ALL</option></select>
+          </span>
+        </div>
+        <div id="plotdiv_country" class="plotdiv"></div>
+      </div>
+    </div>
+  </div>
+  <dialog id="detailbox">
+    <div class="blockdiv">
+      <button commandfor="detailbox" command="close" class="closebtn floatright" title="close dialog">close</button>
+      <h2>References and copyright</h2>
+    </div>
+    <table id="reference_table">
+      <tr><th>Dataset</th><th>Copyright</th><th>Citation</th></tr>
+    </table>
+    <p>
+      Posterior emissions are obtained by combining bottom-up estimates with observations from the <a href="https://www.icos-cp.eu/">ICOS</a> network.
+      The connection between emissions an observations is established using transport models such as <a href="https://icon-model.org/">ICON</a>-ART (ITMS) or <a href="https://doi.org/10.5194/acp-5-2461-2005">FLEXPART</a> and <a href="https://www.metoffice.gov.uk/research/approach/modelling-systems/dispersion-model">NAME</a> (PARIS).
+      Inversion systems like <a href="https://gitlab.dkrz.de/itms/itms-m/dubfi">DUBFI</a> (ITMS) or <a href="https://doi.org/10.5194/acp-21-12739-2021">InTEM</a>, <a href="https://doi.org/10.5194/acp-16-3683-2016">ELRIS</a> and <a href="https://doi.org/10.5194/acp-14-3855-2014">RHIME</a> (PARIS) combine the information from bottom-up emissions, transport, observations and various uncertainties to obtain the posterior emission estimates.
+      Uncertainties are computed and shown as 95% confidence interval (ITMS) or 68% confidence interval (PARIS).
+    </p>
+  </dialog>
+</main>
+</body>
+</html>

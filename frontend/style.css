@@ -1,0 +1,241 @@
+body {
+/* Define colors */
+  --bg:white;
+  --fg:black;
+  --bg-dbd:#a0a0a0;
+  --fg2:#808080;
+  --fg3:#606060;
+  --box:#f0f0f0;
+  --box-accent:#e2e2e2;
+  --link-hover:#0000a0;
+  --link-visited:#800084;
+  --box-shadow:0 2px 5px 0 #0002,0 2px 10px 0 #0003;
+/* Define icons */
+  --icon-auto:url("/assets/icons-colorscheme.svg#auto");
+  --icon-light:url("/assets/icons-colorscheme.svg#light");
+  --icon-dark:url("/assets/icons-colorscheme.svg#dark");
+  --extimg:url("data:image/svg+xml,%3csvg height='0.75rem' width='0.75rem' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3e%3cpath d='m32 20c-1.2 0-2 0.8-2 2v12c0 1.2-0.8 2-2 2h-22c-1.2 0-2-0.8-2-2v-22c0-1.2 0.8-2 2-2h12c1.2 0 2-0.8 2-2s-0.8-2-2-2h-12c-3.4 0-6 2.6-6 6v22c0 3.4 2.6 6 6 6h22c3.4 0 6-2.6 6-6v-12c0-1.2-0.8-2-2-2z'/%3e%3cpath d='m39.8 1.2c-0.2-0.4-0.6-0.8-1-1-0.2-0.2-0.6-0.2-0.8-0.2h-12c-1.2 0-2 0.8-2 2s0.8 2 2 2h7.2l-18.6 18.6c-0.8 0.8-0.8 2 0 2.8 0.4 0.4 0.8 0.6 1.4 0.6s1-0.2 1.4-0.6l18.6-18.6v7.2c0 1.2 0.8 2 2 2s2-0.8 2-2v-12c0-0.2 0-0.6-0.2-0.8z'/%3e%3c/svg%3e");
+  --icon-close:url("data:image/svg+xml,%3csvg height='1rem' width='1rem' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='3'%3e%3cpath d='m2 2 20 20'/%3e%3cpath d='m22 2 -20 20'/%3e%3c/svg%3e");
+}
+/* Explicitly selected dark scheme */
+body[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --fg: white;
+  --fg2: #909090;
+  --fg3: #b8b8b8;
+  --bg-dbd: #404040;
+  --box: #424242;
+  --box-accent:#585858;
+  --link-hover:#8080ff;
+  --link-visited:#f080ff;
+  --nav-active:#777;
+  --nav-select:#585858;
+  --box-shadow:0 2px 5px 0 #ccc2,0 2px 10px 0 #ccc3;
+  --extimg:url("data:image/svg+xml,%3csvg height='0.75rem' width='0.75rem' xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 40 40'%3e%3cpath d='m32 20c-1.2 0-2 0.8-2 2v12c0 1.2-0.8 2-2 2h-22c-1.2 0-2-0.8-2-2v-22c0-1.2 0.8-2 2-2h12c1.2 0 2-0.8 2-2s-0.8-2-2-2h-12c-3.4 0-6 2.6-6 6v22c0 3.4 2.6 6 6 6h22c3.4 0 6-2.6 6-6v-12c0-1.2-0.8-2-2-2z'/%3e%3cpath d='m39.8 1.2c-0.2-0.4-0.6-0.8-1-1-0.2-0.2-0.6-0.2-0.8-0.2h-12c-1.2 0-2 0.8-2 2s0.8 2 2 2h7.2l-18.6 18.6c-0.8 0.8-0.8 2 0 2.8 0.4 0.4 0.8 0.6 1.4 0.6s1-0.2 1.4-0.6l18.6-18.6v7.2c0 1.2 0.8 2 2 2s2-0.8 2-2v-12c0-0.2 0-0.6-0.2-0.8z'/%3e%3c/svg%3e");
+  --icon-close:url("data:image/svg+xml,%3csvg height='1rem' width='1rem' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23fff' stroke-width='3'%3e%3cpath d='m2 2 20 20'/%3e%3cpath d='m22 2 -20 20'/%3e%3c/svg%3e");
+}
+/* Automatic dark scheme */
+@media (prefers-color-scheme: dark) {
+  body[data-theme="auto"] {
+    --bg: #0f0f0f;
+    --fg: white;
+    --fg2: #909090;
+    --fg3: #b8b8b8;
+    --bg-dbd: #404040;
+    --box: #424242;
+    --box-accent:#585858;
+    --link-hover:#8080ff;
+    --link-visited:#f080ff;
+    --nav-active:#777;
+    --nav-select:#585858;
+    --box-shadow:0 2px 5px 0 #ccc2,0 2px 10px 0 #ccc3;
+    --extimg:url("data:image/svg+xml,%3csvg height='0.75rem' width='0.75rem' xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 40 40'%3e%3cpath d='m32 20c-1.2 0-2 0.8-2 2v12c0 1.2-0.8 2-2 2h-22c-1.2 0-2-0.8-2-2v-22c0-1.2 0.8-2 2-2h12c1.2 0 2-0.8 2-2s-0.8-2-2-2h-12c-3.4 0-6 2.6-6 6v22c0 3.4 2.6 6 6 6h22c3.4 0 6-2.6 6-6v-12c0-1.2-0.8-2-2-2z'/%3e%3cpath d='m39.8 1.2c-0.2-0.4-0.6-0.8-1-1-0.2-0.2-0.6-0.2-0.8-0.2h-12c-1.2 0-2 0.8-2 2s0.8 2 2 2h7.2l-18.6 18.6c-0.8 0.8-0.8 2 0 2.8 0.4 0.4 0.8 0.6 1.4 0.6s1-0.2 1.4-0.6l18.6-18.6v7.2c0 1.2 0.8 2 2 2s2-0.8 2-2v-12c0-0.2 0-0.6-0.2-0.8z'/%3e%3c/svg%3e");
+    --icon-close:url("data:image/svg+xml,%3csvg height='1rem' width='1rem' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23fff' stroke-width='3'%3e%3cpath d='m2 2 20 20'/%3e%3cpath d='m22 2 -20 20'/%3e%3c/svg%3e");
+  }
+}
+
+/* Common options. */
+body{
+  margin:0;
+  font-family:"Open Sans",sans-serif;
+  font-size:1rem;
+  line-height:1.5;
+  color:var(--fg);
+  background-color:var(--bg-dbd);
+}
+main{
+  margin:0;
+  height: 100vh;
+}
+h1{font-size:1.7rem;}
+h2{font-size:1.5rem;}
+h3{font-size:1.3rem;}
+
+/* Links.
+ * Some properties are only set in main because in nav we don't want colored links. */
+a{
+  text-decoration:underline solid var(--fg2);
+  color:inherit;
+}
+a[href^="http://"] {
+  color:red;
+}
+a[href^="https://"]::after {
+  content:'\FEFF'var(--extimg);
+  margin:0 1px 0 4px;
+  vertical-align:middle;
+  white-space:pre;
+}
+main a:link:hover{
+  color:var(--link-hover);
+}
+main a:visited:hover,
+main a:active
+{
+  color:var(--link-visited);
+}
+
+/* Abbreviation: requires some adjustments */
+abbr{
+  font-variant:normal;
+}
+/* adjust text decoration */
+abbr[title]{
+  border-bottom:none;
+  text-decoration:underline dotted var(--fg2);
+}
+a abbr[title]{
+  text-decoration:underline var(--fg2);
+}
+/* make title accessible on (some) mobile devices */
+abbr[title]:active::after,
+abbr[title]:focus::after
+{
+  content:attr(title);
+  position:fixed;
+  text-decoration:none;
+  z-index:2;
+  left:3vw;
+  top:50%;
+  width:min(calc(94vw - 32px), 30em);
+  padding:4px 8px;
+  margin:16px;
+  box-shadow:var(--box-shadow);
+  background-color:var(--box);
+}
+
+/* References. */
+dialog{
+  background-color:var(--bg);
+  color:var(--fg);
+  max-width: min(1200px, 90vw);
+}
+dialog h2 {
+  margin: 4px 0px;
+}
+table td{padding: 4px 6px}
+table tr{background-color:var(--box-accent)}
+table tr:nth-child(2n){background-color:var(--box)}
+
+/* Input elements. */
+button, select, input{
+  font-size:0.9rem;
+  padding: 4px;
+  border-radius: 4px;
+  color:var(--fg);
+  background-color:var(--box-accent);
+  border-style:none;
+  margin: 2px 4px;
+  min-height: 24px;
+  width: fit-content;
+}
+button:hover, select:hover{box-shadow:var(--box-shadow);}
+select{max-width: 120px;}
+input[type="range"] {width: 200px;}
+input[type="number"] {
+  width: 4em;
+  padding: 2px 4px;
+  text-align: right;
+}
+#toggle_color_scheme, .closebtn {
+  font-size:0;
+  padding:6px;
+  height:min-content;
+  margin-left:12px;
+}
+#toggle_color_scheme::before {content:var(--icon-auto);}
+body[data-theme="dark"] #toggle_color_scheme::before {content:var(--icon-dark);}
+body[data-theme="light"] #toggle_color_scheme::before {content:var(--icon-light);}
+.closebtn::before {content:var(--icon-close);}
+
+
+/* Specific for dashboard */
+.dbdwindow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.dbdwindow h1,
+.dbdwindow h2,
+.dbdwindow p
+{
+  margin: 0px;
+}
+.dbdside {
+  display: flex;
+  flex-direction: column;
+}
+.dbdcolumn {
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
+  height: 100%;
+}
+.dbdcolumnr {
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column-reverse;
+  height: 100%;
+}
+@media (max-width: 1200px) {
+  dialog{max-width: stretch;}
+  .dbdwindow {grid-template-columns: 1fr;}
+  .dbdcolumnr {flex-direction: column;}
+}
+.plothead{
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-around;
+  margin-bottom: 4px;
+}
+.plothead>h2{display:none;}
+.plothead>span{
+  margin: 0px 4px;
+  display:inline-block;
+  break-inside:avoid;
+}
+.plothead>span *{vertical-align:middle;}
+.blockdiv{display:block;}
+.floatright{float:right;}
+.floatright>*{vertical-align:middle;}
+.plotdiv{
+  overflow: hidden;
+  height: 100%;
+}
+.dbdside,
+.plotbox
+{
+  margin: 4px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background-color: var(--bg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.placeholder{
+  height:calc(100% - 2em);
+  padding: 1em;
+  align-content:center;
+  text-align:center;
+}
